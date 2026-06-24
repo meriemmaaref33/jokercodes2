@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>JokerCodes — Sign Up</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+button,input{font-family:'Montserrat',sans-serif;outline:none;}
+body{font-family:'Montserrat',sans-serif;background:#0d0d12;min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+:root{--red:#FF0C0C;--red-d:#cc0000;--red-glow:rgba(255,12,12,.28);--bg:#f7f7fc;--txt:#0d0d12;--sub:#6b7280;--muted:#9ca3af;--border:#e5e5ef;--r:10px;--rl:16px;}
+.phone{width:100%;max-width:390px;min-height:100vh;background:#f7f7fc;display:flex;flex-direction:column;}
+
+/* Header */
+.auth-header{background:linear-gradient(135deg,#0d0d12 0%,#1a0505 100%);padding:20px 20px 24px;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;overflow:hidden;}
+.auth-header::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,12,12,.12) 0%,transparent 65%);pointer-events:none;}
+.auth-logo{font-size:22px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px;}
+.auth-logo span{color:var(--red);}
+.auth-logo-badge{background:var(--red);color:#fff;font-size:9px;font-weight:900;padding:2px 7px;border-radius:50px;letter-spacing:.06em;text-transform:uppercase;}
+.auth-header-sub{font-size:12px;color:rgba(255,255,255,.4);font-weight:600;}
+
+/* Page indicator */
+.page-tabs{display:flex;background:#fff;border-bottom:2px solid var(--border);}
+.page-tab{flex:1;padding:13px;text-align:center;font-size:13px;font-weight:800;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;text-decoration:none;transition:all .2s;}
+.page-tab.on{color:var(--red);border-bottom-color:var(--red);}
+
+/* Content */
+.panel{padding:22px 20px 36px;background:#fff;display:flex;flex-direction:column;}
+
+/* JCoins promo */
+.jcoins-promo{background:linear-gradient(135deg,#0d0d12,#1a0505);border-radius:12px;padding:12px 14px;margin-bottom:18px;display:flex;align-items:center;gap:12px;border:1px solid rgba(255,12,12,.18);}
+.jcoins-promo-ico{font-size:26px;flex-shrink:0;}
+.jcoins-promo-t{font-size:12px;font-weight:800;color:#fff;margin-bottom:2px;}
+.jcoins-promo-s{font-size:10.5px;color:rgba(255,255,255,.45);line-height:1.4;}
+.jcoins-promo-badge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;font-weight:900;padding:3px 8px;border-radius:50px;white-space:nowrap;flex-shrink:0;letter-spacing:.04em;text-transform:uppercase;}
+
+/* Title */
+.auth-ttl{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:900;color:var(--txt);margin-bottom:4px;}
+.auth-ttl .bar{width:4px;height:22px;background:var(--red);border-radius:2px;flex-shrink:0;}
+.auth-sub{font-size:12px;color:var(--sub);margin-bottom:18px;line-height:1.6;}
+
+/* Fields */
+.af2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.af{margin-bottom:11px;}
+.af label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:4px;letter-spacing:.05em;text-transform:uppercase;}
+.af input{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:12px 13px;font-size:13px;font-weight:500;transition:all .2s;color:var(--txt);}
+.af input:focus{border-color:var(--red);background:#fff;box-shadow:0 0 0 3px var(--red-glow);}
+.af input::placeholder{color:#c4c4d0;}
+
+/* Platform */
+.plat-lbl{font-size:11px;font-weight:700;color:var(--txt);margin-bottom:8px;}
+.plat-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;}
+.plat{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;cursor:pointer;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:6px 11px;transition:all .15s;color:var(--txt);}
+.plat:has(input:checked){border-color:var(--red);background:#fff5f5;color:var(--red);}
+.plat input{accent-color:var(--red);width:13px;height:13px;}
+
+/* Agreements */
+.auth-agreements{background:var(--bg);border-radius:var(--r);padding:13px 14px;margin-bottom:16px;display:flex;flex-direction:column;gap:9px;}
+.chk-item{display:flex;align-items:flex-start;gap:9px;}
+.chk-item input[type=checkbox]{width:15px;height:15px;accent-color:var(--red);flex-shrink:0;margin-top:2px;cursor:pointer;}
+.chk-txt{font-size:11.5px;color:var(--sub);line-height:1.5;}
+.chk-txt a{color:var(--red);font-weight:600;text-decoration:none;}
+
+/* Buttons */
+.btn-auth{width:100%;background:var(--red);color:#fff;border:none;border-radius:12px;padding:15px;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 4px 18px rgba(255,12,12,.32);transition:all .2s;letter-spacing:.02em;}
+.btn-auth:active{background:var(--red-d);transform:scale(.98);}
+.auth-divider{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:11.5px;font-weight:600;}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.social-row{display:flex;flex-direction:column;gap:10px;}
+.btn-social{width:100%;background:#fff;color:var(--txt);border:1.5px solid var(--border);border-radius:12px;padding:13px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s;}
+.btn-social:active{background:var(--bg);}
+.auth-switch{text-align:center;font-size:12.5px;color:var(--sub);margin-top:18px;font-weight:600;}
+.auth-switch a{color:var(--red);font-weight:800;text-decoration:none;}
+
+/* Success */
+.success-screen{display:none;padding:50px 20px;background:#fff;flex-direction:column;align-items:center;text-align:center;flex:1;}
+.success-screen.on{display:flex;}
+.suc-ico{font-size:60px;margin-bottom:16px;}
+.suc-t{font-size:20px;font-weight:900;color:var(--txt);margin-bottom:8px;}
+.suc-s{font-size:13px;color:var(--sub);line-height:1.6;margin-bottom:28px;}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <div class="auth-header">
+    <div class="auth-logo">Joker<span>Codes</span> <span class="auth-logo-badge">Official</span></div>
+    <div class="auth-header-sub">Your #1 Digital Gift Card Store</div>
+  </div>
+
+  <div class="page-tabs">
+    <a class="page-tab on" href="jokercodes-signup.html">Sign Up</a>
+    <a class="page-tab" href="jokercodes-login.html">Log In</a>
+  </div>
+
+  <!-- SIGN UP FORM -->
+  <div class="panel" id="panel-signup">
+    <div class="jcoins-promo">
+      <div class="jcoins-promo-ico">🪙</div>
+      <div>
+        <div class="jcoins-promo-t">Earn J-Coins on every purchase!</div>
+        <div class="jcoins-promo-s">Join now and get 50 bonus coins on signup.</div>
+      </div>
+      <div class="jcoins-promo-badge">Free</div>
+    </div>
+
+    <div class="auth-ttl"><span class="bar"></span>Create Account</div>
+    <p class="auth-sub">Let's get you all set up so you can access your personal account.</p>
+
+    <div class="af2">
+      <div class="af"><label>First Name</label><input placeholder="First Name"/></div>
+      <div class="af"><label>Last Name</label><input placeholder="Last Name"/></div>
+    </div>
+    <div class="af"><label>Email</label><input placeholder="Email address" type="email"/></div>
+    <div class="af"><label>Phone</label><input placeholder="+971 50 000 0000" type="tel"/></div>
+    <div class="af"><label>Password</label><input placeholder="••••••••••••" type="password"/></div>
+    <div class="af"><label>Confirm Password</label><input placeholder="••••••••••••" type="password"/></div>
+
+    <div class="plat-lbl">Which gaming platform do you use?</div>
+    <div class="plat-row">
+      <label class="plat"><input type="radio" name="plat" checked/> Xbox</label>
+      <label class="plat"><input type="radio" name="plat"/> PlayStation</label>
+      <label class="plat"><input type="radio" name="plat"/> Nintendo</label>
+      <label class="plat"><input type="radio" name="plat"/> PC</label>
+    </div>
+
+    <div class="auth-agreements">
+      <div class="chk-item"><input type="checkbox"/><span class="chk-txt">I agree to receive <a href="#">exclusive offers</a> and <a href="#">discounts</a> via email.</span></div>
+      <div class="chk-item"><input type="checkbox"/><span class="chk-txt">Subscribe to the JokerCodes <a href="#">newsletter</a> to unlock access to the rewards program.</span></div>
+      <div class="chk-item"><input type="checkbox"/><span class="chk-txt">I have read and agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>.</span></div>
+    </div>
+
+    <button class="btn-auth" onclick="showSuccess()">Create Account</button>
+
+    <div class="auth-divider">or sign up with</div>
+    <div class="social-row">
+      <button class="btn-social">🇬 Continue with Google</button>
+      <button class="btn-social">🍎 Continue with Apple</button>
+    </div>
+
+    <div class="auth-switch">Already have an account? <a href="jokercodes-login.html">Log In</a></div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="screen-success">
+    <div class="suc-ico">🎉</div>
+    <div class="suc-t">You're in!</div>
+    <div class="suc-s">Your account has been created.<br/>Welcome to JokerCodes — start earning J-Coins today!</div>
+    <button class="btn-auth" onclick="document.getElementById('screen-success').classList.remove('on');document.getElementById('panel-signup').style.display='flex';">Browse Gift Cards</button>
+  </div>
+
+</div>
+<script>
+function showSuccess(){
+  document.getElementById('panel-signup').style.display='none';
+  document.getElementById('screen-success').classList.add('on');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>JokerCodes — Log In</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+button,input{font-family:'Montserrat',sans-serif;outline:none;}
+body{font-family:'Montserrat',sans-serif;background:#0d0d12;min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+:root{--red:#FF0C0C;--red-d:#cc0000;--red-glow:rgba(255,12,12,.28);--bg:#f7f7fc;--txt:#0d0d12;--sub:#6b7280;--muted:#9ca3af;--border:#e5e5ef;--r:10px;--rl:16px;}
+.phone{width:100%;max-width:390px;min-height:100vh;background:#f7f7fc;display:flex;flex-direction:column;}
+
+/* Header */
+.auth-header{background:linear-gradient(135deg,#0d0d12 0%,#1a0505 100%);padding:20px 20px 24px;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;overflow:hidden;}
+.auth-header::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,12,12,.12) 0%,transparent 65%);pointer-events:none;}
+.auth-logo{font-size:22px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px;}
+.auth-logo span{color:var(--red);}
+.auth-logo-badge{background:var(--red);color:#fff;font-size:9px;font-weight:900;padding:2px 7px;border-radius:50px;letter-spacing:.06em;text-transform:uppercase;}
+.auth-header-sub{font-size:12px;color:rgba(255,255,255,.4);font-weight:600;}
+
+/* Page tabs */
+.page-tabs{display:flex;background:#fff;border-bottom:2px solid var(--border);}
+.page-tab{flex:1;padding:13px;text-align:center;font-size:13px;font-weight:800;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;text-decoration:none;transition:all .2s;}
+.page-tab.on{color:var(--red);border-bottom-color:var(--red);}
+
+/* Content */
+.panel{padding:28px 20px 36px;background:#fff;display:flex;flex-direction:column;flex:1;}
+
+/* Title */
+.auth-ttl{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:900;color:var(--txt);margin-bottom:4px;}
+.auth-ttl .bar{width:4px;height:22px;background:var(--red);border-radius:2px;flex-shrink:0;}
+.auth-sub{font-size:12px;color:var(--sub);margin-bottom:20px;line-height:1.6;}
+.auth-sub a{color:var(--red);font-weight:600;text-decoration:none;}
+
+/* Fields */
+.af{margin-bottom:14px;}
+.af label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:4px;letter-spacing:.05em;text-transform:uppercase;}
+.af input{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:13px;font-size:13px;font-weight:500;transition:all .2s;color:var(--txt);}
+.af input:focus{border-color:var(--red);background:#fff;box-shadow:0 0 0 3px var(--red-glow);}
+.af input::placeholder{color:#c4c4d0;}
+
+/* Remember / Forgot */
+.rem-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:20px;}
+.rem-row label{display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:var(--txt);}
+.rem-row a{color:var(--red);font-weight:700;cursor:pointer;text-decoration:none;}
+
+/* Buttons */
+.btn-auth{width:100%;background:var(--red);color:#fff;border:none;border-radius:12px;padding:15px;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 4px 18px rgba(255,12,12,.32);transition:all .2s;letter-spacing:.02em;}
+.btn-auth:active{background:var(--red-d);transform:scale(.98);}
+.auth-divider{display:flex;align-items:center;gap:10px;margin:18px 0;color:var(--muted);font-size:11.5px;font-weight:600;}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.social-row{display:flex;flex-direction:column;gap:10px;}
+.btn-social{width:100%;background:#fff;color:var(--txt);border:1.5px solid var(--border);border-radius:12px;padding:13px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s;}
+.btn-social:active{background:var(--bg);}
+
+/* Mascot */
+.mascot-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 0 0;margin-top:auto;}
+.mascot-emoji{font-size:56px;line-height:1;}
+.mascot-quote{font-size:11.5px;color:var(--sub);text-align:center;font-style:italic;line-height:1.5;max-width:240px;}
+
+.auth-switch{text-align:center;font-size:12.5px;color:var(--sub);margin-top:20px;font-weight:600;}
+.auth-switch a{color:var(--red);font-weight:800;text-decoration:none;}
+
+/* Forgot screen */
+.forgot-screen{display:none;padding:28px 20px 36px;background:#fff;flex-direction:column;flex:1;}
+.forgot-screen.on{display:flex;}
+.back-lnk{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;margin-bottom:20px;border:none;background:none;padding:0;transition:color .15s;}
+.back-lnk:active{color:var(--red);}
+
+/* Success */
+.success-screen{display:none;padding:50px 20px;background:#fff;flex-direction:column;align-items:center;text-align:center;flex:1;}
+.success-screen.on{display:flex;}
+.suc-ico{font-size:60px;margin-bottom:16px;}
+.suc-t{font-size:20px;font-weight:900;color:var(--txt);margin-bottom:8px;}
+.suc-s{font-size:13px;color:var(--sub);line-height:1.6;margin-bottom:28px;}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <div class="auth-header">
+    <div class="auth-logo">Joker<span>Codes</span> <span class="auth-logo-badge">Official</span></div>
+    <div class="auth-header-sub">Your #1 Digital Gift Card Store</div>
+  </div>
+
+  <div class="page-tabs">
+    <a class="page-tab" href="jokercodes-signup.html">Sign Up</a>
+    <a class="page-tab on" href="jokercodes-login.html">Log In</a>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div class="panel" id="panel-login">
+    <div class="auth-ttl"><span class="bar"></span>Welcome Back!</div>
+    <p class="auth-sub">Stay informed about our latest offers via our <a href="#">social media channels!</a></p>
+
+    <div class="af"><label>Email</label><input placeholder="Email address" type="email"/></div>
+    <div class="af"><label>Password</label><input placeholder="Password" type="password"/></div>
+
+    <div class="rem-row">
+      <label><input type="checkbox" style="accent-color:var(--red);"/> Remember me</label>
+      <a onclick="showForgot()">Forgot password?</a>
+    </div>
+
+    <button class="btn-auth" onclick="showSuccess()">Log In</button>
+
+    <div class="auth-divider">or continue with</div>
+    <div class="social-row">
+      <button class="btn-social">🇬 Continue with Google</button>
+      <button class="btn-social">🍎 Continue with Apple</button>
+    </div>
+
+    <div class="mascot-wrap">
+      <div class="mascot-emoji">🃏</div>
+      <div class="mascot-quote">"Earn Joker Coins on every purchase and level up your gaming experience!"</div>
+    </div>
+
+    <div class="auth-switch">Don't have an account? <a href="jokercodes-signup.html">Sign Up</a></div>
+  </div>
+
+  <!-- FORGOT PASSWORD -->
+  <div class="forgot-screen" id="screen-forgot">
+    <button class="back-lnk" onclick="hideForgot()">← Back to login</button>
+    <div class="auth-ttl"><span class="bar"></span>Forgot Password?</div>
+    <p class="auth-sub" style="margin-bottom:22px;">No worries! Enter your email and we'll send you a reset link.</p>
+    <div class="af"><label>Email</label><input placeholder="Email address" type="email"/></div>
+    <button class="btn-auth" onclick="hideForgot()">Send Reset Link</button>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="screen-success">
+    <div class="suc-ico">✅</div>
+    <div class="suc-t">Welcome back!</div>
+    <div class="suc-s">You're now logged in to JokerCodes.<br/>Ready to grab some deals?</div>
+    <button class="btn-auth" onclick="hideSuccess()">Browse Gift Cards</button>
+  </div>
+
+</div>
+<script>
+function showForgot(){
+  document.getElementById('panel-login').style.display='none';
+  document.getElementById('screen-forgot').classList.add('on');
+}
+function hideForgot(){
+  document.getElementById('screen-forgot').classList.remove('on');
+  document.getElementById('panel-login').style.display='flex';
+}
+function showSuccess(){
+  document.getElementById('panel-login').style.display='none';
+  document.getElementById('screen-forgot').classList.remove('on');
+  document.getElementById('screen-success').classList.add('on');
+}
+function hideSuccess(){
+  document.getElementById('screen-success').classList.remove('on');
+  document.getElementById('panel-login').style.display='flex';
+}
+</script>
+</body>
+</html>
